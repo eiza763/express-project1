@@ -1,5 +1,5 @@
 
-const { constants } = require("../constant");
+const { constants } = require("../constants");
 
 // Error handling middleware
 const errorHandler = (err, req, res, next) => {

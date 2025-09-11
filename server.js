@@ -1,25 +1,64 @@
 const express = require("express");
 const dotenv = require("dotenv").config();
+const connectDB = require("./config/dbConnection");
+const contactRouter = require("./routes/contactRoutes");
+const userRouter = require("./routes/userRoutes");
+const errorHandler = require("./middleware/errorHandler");
+const app = express();
+const port = process.env.PORT || 5001;
+//  Connect to MongoDB
+connectDB();
+//  Middleware
+app.use(express.json());
+//  Routes
+app.use("/api/contacts", contactRouter);
+//app.use("/api/users", userRouter);
+// Error handler
+app.use(errorHandler);
+app.listen(port, () => console.log(` Server running on port ${port}`));
+
+{/*const express = require("express");
+const dotenv = require("dotenv").config();
+const contactRoutes = require("./routes/contactRoutes");
+const userRoutes = require("./routes/userRoutes");
+
+const app = express();
+const port = process.env.PORT || 5001;
+
+app.use(express.json());
+
+// Routes
+app.use("/api/contacts", contactRoutes);
+app.use("/api/users", userRoutes);
+
+app.listen(port, () => console.log(`Server running on port ${port}`));*/}
+
+{/*const express = require("express");
+const dotenv = require("dotenv").config();
 const connectDB = require("./config/dbconnection");
 const errorHandler = require("./middleware/errorHandler");
+const contactRoutes = require("./routes/contactRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 connectDB();
 
 const app = express();
 const port = process.env.PORT || 5001;
 
-// ✅ Parse JSON body
+// Parse JSON body
 app.use(express.json());
 
 // Routes
 app.use("/api/contacts", require("./routes/contactRoutes"));
+app.use("/api/users", require("./routes/usersRoutes"));
+
 
 // Error middleware
 app.use(errorHandler);
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
-});
+});*/}
 
 {/*const express = require("express");
 const dotenv = require("dotenv").config();
