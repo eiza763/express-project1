@@ -1,18 +1,52 @@
+{/*const express = require("express");
+const router = express.Router();
+
+const { 
+  registerUser, 
+  loginUser, 
+  currentUser 
+} = require("../Controllers/userController");
+
+const validateToken = require("../middleware/validateTokenHandler");
+
+// @route   POST /api/users/register
+// @desc    Register a new user
+router.post("/register", registerUser);
+
+// @route   POST /api/users/login
+// @desc    Login user
+router.post("/login", loginUser);
+
+// @route   GET /api/users/current
+// @desc    Get current user info (protected route)
+router.get("/current", validateToken, currentUser);
+
+module.exports = router;*/}
+
 
 const express = require("express");
 const router = express.Router();
-const { registerUser, loginUser, currentUser } = require("../controllers/userController");
+const { registerUser, loginUser, currentUser } = require("../Controllers/userController");
 
 
-router.post("/register",(request,res)=>{
-    res.send({message:"Register the user"});
+// @route   POST /api/users/register
+// @desc    Register a new user
+router.post("/register", (req, res) => {
+  res.json({ message: "Register the user" });
 });
-router.post("/login",(request,res)=>{
-    res.json({message:"login user"});
+
+// @route   POST /api/users/login
+// @desc    Login user
+router.post("/login", (req, res) => {
+  res.json({ message: "Login user" });
 });
-router.post("/current",(request,res)=>{
-    res.json({message:"current user information"});
+
+// @route   GET /api/users/current
+// @desc    Get current user info
+router.get("/current", (req, res) => {
+  res.json({ message: "Current user information" });
 });
-module.exports=router;
+
+module.exports = router;
 
 
